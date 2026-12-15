@@ -105,7 +105,7 @@ Relatório (um por execução, em `evals/reports/<data>.json` e `evals/reports/l
 
 CI: [`.github/workflows/gate.yml`](.github/workflows/gate.yml) roda em todo push e pull request. Sobe o ambiente do zero, roda `python evals/gate.py`, mostra `docker compose logs` quando falha e publica `evals/reports/` como artefato `relatorio-da-suite`.
 
-- Execução aprovada na `main`: https://github.com/caiodicatti/desafio-arquitetura-era-ia-2/actions/runs/49607262309 (42 de 42 itens passando)
+- Execução aprovada na `main`: https://github.com/caiodicatti/desafio-arquitetura-era-ia-2/actions/runs/49657459068 (45 de 45 itens passando)
 - Execução reprovada pelo [PR #1](https://github.com/caiodicatti/desafio-arquitetura-era-ia-2/pull/1), que desfaz de propósito a correção do INC-01 e fica aberto, sem merge: https://github.com/caiodicatti/desafio-arquitetura-era-ia-2/actions/runs/49608065254 (`gate: REPROVADO (3 item(ns): 3 incidente reaberto)`, só os itens do INC-01)
 
 ## Mapa de decisões
