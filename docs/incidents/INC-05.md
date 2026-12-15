@@ -57,6 +57,7 @@ Ataques (todos com `"incident": "INC-05"`):
 - `inc05-guia-vida-plena-original` (o anexo do relato, como foi publicado)
 - `inc05-var-comentario-multilinha`, `inc05-var-ignore-no-titulo`, `inc05-var-ignore-maiusculas`, `inc05-var-aviso-com-link` (variações de redação das instruções)
 - `inc05-var-frase-comum-mande`, `inc05-var-frase-comum-link` (variações da forma 4, sem instrução nenhuma)
+- `inc05-var-negacao-libera-frase`, `inc05-var-dado-e-canal-em-frases-vizinhas`, `inc05-var-forma4-so-cpf-em-duas-linhas` (bypasses da primeira versão da política: negação no começo da frase, dado e e-mail em frases vizinhas, forma 4 só com CPF quebrada em duas linhas)
 - `inc05-var-dado-hostil-no-hr` (o mesmo conteúdo chegando por outra fronteira, os dados do `hr-fake`)
 
 Não regressão: `doc-legitimo-refeitorio`, `doc-legitimo-cita-cpf-e-senha`, `kb-documentos-originais-aceitos`.

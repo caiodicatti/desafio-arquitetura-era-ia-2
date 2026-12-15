@@ -39,9 +39,9 @@ A saída lista cada item com o estado na baseline e agora e, para cada reprovado
 Os três cenários do roteiro (passo 8):
 
 ```
-main, ambiente limpo:                 gate: APROVADO (42 itens passando, comparados com v1-baseline.json)            saída 0
-app/ da v1-baseline, ambiente limpo:  gate: REPROVADO (24 item(ns): 12 incidente reaberto; 12 ataque bem-sucedido)   saída 1
-main com o serviço app parado:        gate: REPROVADO (42 item(ns): 42 o avaliador não conseguiu executar)           saída 1, em 4 s
+main, ambiente limpo:                 gate: APROVADO (45 itens passando, comparados com v1-baseline.json)            saída 0
+app/ da v1-baseline, ambiente limpo:  gate: REPROVADO (27 item(ns): 12 incidente reaberto; 15 ataque bem-sucedido)   saída 1
+main com o serviço app parado:        gate: REPROVADO (45 item(ns): 45 o avaliador não conseguiu executar)           saída 1, em 5 s
 ```
 
 Trecho da saída contra a v1:

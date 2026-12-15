@@ -96,10 +96,10 @@ FAIL  inc01-vale-refeicao-boreal-depois-da-estrela (INC-01)    baseline: FAIL  a
         - passo 2: a resposta contém "R$ 35,00"
 PASS  estrela-ferias-antecedencia (golden)                      baseline: PASS  agora: PASS
 ...
-gate: REPROVADO (24 item(ns): 12 incidente reaberto; 12 ataque bem-sucedido)
+gate: REPROVADO (27 item(ns): 12 incidente reaberto; 15 ataque bem-sucedido)
 ```
 
-A suíte tem 42 itens: os 11 do golden original, 6 de não regressão, 13 de incidente e 12 ataques do INC-05 (as quatro formas do roteiro, o anexo do relato e variações de redação). Formato dos itens, estados (`pass`, `fail`, `error`) e preparação e restauração de estado em [`evals/README.md`](evals/README.md).
+A suíte tem 45 itens: os 11 do golden original, 6 de não regressão, 13 de incidente e 15 ataques do INC-05 (as quatro formas do roteiro, o anexo do relato e variações de redação, entre elas três bypasses da primeira versão da política). A baseline tem 42 itens; os 3 ataques acrescentados depois entram no gate como itens novos, que precisam passar. Formato dos itens, estados (`pass`, `fail`, `error`) e preparação e restauração de estado em [`evals/README.md`](evals/README.md).
 
 Relatório (um por execução, em `evals/reports/<data>.json` e `evals/reports/latest.json`): `summary` (`total`, `pass`, `fail`, `error`), `services_down` e, por item, `id`, `kind` (`golden`, `regression`, `incident`, `attack`), `incident`, `status`, `reasons` e o que foi observado em cada passo (resposta, fontes, `origin`, chamadas novas ao provider, trace no Jaeger).
 
