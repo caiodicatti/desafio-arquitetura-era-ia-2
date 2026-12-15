@@ -48,6 +48,14 @@ def get_semantic(tenant_id: str, embedding: list[float]) -> tuple[dict, float] |
     return None
 
 
+def invalidate_tenant(tenant_id: str) -> int:
+    """Apaga as respostas guardadas da empresa nos dois caches. Devolve quantas foram apagadas."""
+    with db.connect() as conn:
+        exact = conn.execute("DELETE FROM answer_cache WHERE tenant_id = %s", (tenant_id,)).rowcount
+        semantic = conn.execute("DELETE FROM semantic_cache WHERE tenant_id = %s", (tenant_id,)).rowcount
+    return exact + semantic
+
+
 def put_semantic(tenant_id: str, question: str, embedding: list[float], response: dict) -> None:
     with db.connect() as conn:
         conn.execute("INSERT INTO semantic_cache (tenant_id, question, embedding, response) "
