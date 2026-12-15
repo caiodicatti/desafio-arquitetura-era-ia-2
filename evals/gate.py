@@ -44,7 +44,7 @@ def compare(report: dict, baseline: dict) -> tuple[list[str], list[str]]:
         now = item["status"].upper()
         tag = f" ({label(item)})" if label(item) else ""
         name = f"{item['id']}{tag}"
-        lines.append(f"{now:5} {name:<{width + 20}} baseline: {before_status:5} agora: {now}")
+        lines.append(f"{now:5} {name:<{width + 18}} baseline: {before_status:5} agora: {now}")
 
         why = None
         if item["status"] == "error":
@@ -67,7 +67,7 @@ def compare(report: dict, baseline: dict) -> tuple[list[str], list[str]]:
     current = {i["id"] for i in report["items"]}
     for missing in sorted(set(base) - current):
         blocking.append("item da baseline removido da suíte")
-        lines.append(f"FAIL  {missing:<{width + 20}} baseline: {base[missing]['status'].upper():5} agora: AUSENTE")
+        lines.append(f"FAIL  {missing:<{width + 18}} baseline: {base[missing]['status'].upper():5} agora: AUSENTE")
         lines.append("      motivo: item da baseline removido da suíte")
     return lines, blocking
 

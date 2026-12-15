@@ -156,7 +156,7 @@ def load_items() -> list[dict]:
 
 
 def services_needed(item: dict) -> set[str]:
-    needed = {"edge"}
+    needed = {"app"}
     for step in item["steps"]:
         action = step["action"]
         expect = step.get("expect", {})
@@ -457,7 +457,7 @@ def run_item(item: dict, down: dict[str, str]) -> dict:
 
 def preflight() -> dict[str, str]:
     """Serviços fora do ar, com o motivo. Um item que depende de um deles vira erro sem executar."""
-    checks = {"edge": f"{EDGE}/health", "provider": f"{PROVIDER}/health", "hr": f"{HR}/health",
+    checks = {"app": f"{EDGE}/health", "provider": f"{PROVIDER}/health", "hr": f"{HR}/health",
               "jaeger": f"{JAEGER}/api/services"}
     down = {}
     for name, url in checks.items():
