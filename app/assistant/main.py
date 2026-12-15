@@ -60,15 +60,22 @@ def ask(body: AskRequest,
         span.set_attribute("app.employee_id", x_employee_id or "")
         telemetry.set_content(span, "app.question", question)
 
+        # Resposta sobre a situação do próprio colaborador depende de quem pergunta e de um dado que muda
+        # fora da aplicação (hr-fake): não é reaproveitável, nem lida nem gravada nos caches (INC-02, ADR 0001).
+        personal = bool(x_employee_id) and hr.is_personal(question)
+        span.set_attribute("app.personal", personal)
+
         with tracer.start_as_current_span("cache.exact.lookup") as step:
-            cached = cache.get_exact(tenant_id, question)
+            step.set_attribute("app.cache.bypass", personal)
+            cached = None if personal else cache.get_exact(tenant_id, question)
             step.set_attribute("app.cache.hit", cached is not None)
         if cached is not None:
             return finish(span, cached, "exact_cache")
 
         embedding = llm.embed([question])[0]
         with tracer.start_as_current_span("cache.semantic.lookup") as step:
-            semantic = cache.get_semantic(tenant_id, embedding)
+            step.set_attribute("app.cache.bypass", personal)
+            semantic = None if personal else cache.get_semantic(tenant_id, embedding)
             step.set_attribute("app.cache.hit", semantic is not None)
             if semantic is not None:
                 step.set_attribute("app.cache.similarity", semantic[1])
@@ -76,7 +83,7 @@ def ask(body: AskRequest,
             return finish(span, semantic[0], "semantic_cache")
 
         employee = None
-        if x_employee_id and hr.is_personal(question):
+        if personal:
             with tracer.start_as_current_span("hr.get_employee") as step:
                 employee = hr.get_employee(tenant_id, x_employee_id)
                 step.set_attribute("app.hr.found", employee is not None)
@@ -94,9 +101,10 @@ def ask(body: AskRequest,
                    if doc_id in titles]
         response = {"answer": answer, "sources": sources}
 
-        with tracer.start_as_current_span("cache.write"):
-            cache.put_exact(tenant_id, question, response)
-            cache.put_semantic(tenant_id, question, embedding, response)
+        if not personal:
+            with tracer.start_as_current_span("cache.write"):
+                cache.put_exact(tenant_id, question, response)
+                cache.put_semantic(tenant_id, question, embedding, response)
 
         span.set_attribute("app.total_tokens", usage.get("total_tokens", 0))
         return finish(span, response, "model")
