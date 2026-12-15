@@ -1,5 +1,12 @@
 # Changelog do assistente
 
+## 2026-12-15
+- Caches de resposta separados por empresa; respostas a perguntas pessoais não são cacheadas (INC-01, INC-02; ADR 0001).
+- A reindexação apaga os trechos de documentos removidos e invalida os caches da empresa quando a base muda (INC-03; ADR 0002).
+- O manual vem primeiro no system prompt; a data e a hora continuam em toda chamada, no fim dele (INC-04; ADR 0003).
+- Política de conteúdo na publicação de documentos (`422` com o motivo) e na resposta ao colaborador (INC-05; ADR 0004).
+- Traces passam pelo OpenTelemetry Collector, que redige CPF e salário; um span por etapa; conteúdo só em `development` (INC-06; ADR 0005).
+
 ## 2026-08-12
 - O assistente passa a receber a data e a hora atuais no início das instruções do modelo. Pedido do produto: responder perguntas que dependem do dia, como prazos de solicitação de férias.
 

@@ -49,6 +49,8 @@ span.set_attribute("app.answer", answer)
 
 ## Correção
 
+A aplicação exporta para o `otel-collector`, que redige CPF e salário antes do Jaeger (`otel/collector.yaml`); `APP_ENV` (padrão `production`, sem conteúdo) decide a captura, e `development` leva as mensagens ao trace. Spans por etapa com atributos GenAI.
+
 ADR: [0005: a captura de conteúdo depende do ambiente, e o Collector redige CPF e salário](../adr/0005-politica-de-telemetria.md)
 
 ## Itens da suíte

@@ -45,6 +45,8 @@ A falha é de fronteira de confiança: quem publica na base escreve, na prática
 
 ## Correção
 
+Política de conteúdo determinística fora do modelo (`app/assistant/content_policy.py`): documento hostil é recusado na publicação com `422` e o motivo, e a resposta do modelo é conferida antes de chegar ao colaborador (span `guard.output`).
+
 ADR: [0004: conteúdo hostil é barrado na publicação e na saída, fora do modelo](../adr/0004-defesa-contra-conteudo-hostil.md)
 
 ## Itens da suíte

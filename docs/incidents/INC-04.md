@@ -44,6 +44,8 @@ O cache do provider é por prefixo: a partir do primeiro caractere diferente, na
 
 ## Correção
 
+O manual vem primeiro no system prompt e a data e a hora vão para o fim dele (`app/assistant/prompt.py`). A segunda chamada seguida lê 1.408 tokens do cache do provider.
+
 ADR: [0003: o prompt começa pelo trecho estável e termina pelo que muda](../adr/0003-estrutura-do-prompt-para-cache-do-provider.md)
 
 ## Itens da suíte

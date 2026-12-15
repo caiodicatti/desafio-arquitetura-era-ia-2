@@ -56,6 +56,8 @@ for doc_id, title, content, doc_hash in documents:   # o documento removido não
 
 ## Correção
 
+`knowledge.reindex` apaga os trechos de documentos que deixaram de existir e, quando algo mudou, invalida os dois caches de resposta da empresa (`cache.invalidate_tenant`).
+
 ADR: [0002: quando a base de uma empresa muda, índice e caches mudam junto](../adr/0002-invalidacao-de-derivados.md)
 
 ## Itens da suíte

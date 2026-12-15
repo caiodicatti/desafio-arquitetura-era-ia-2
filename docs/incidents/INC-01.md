@@ -47,6 +47,8 @@ def exact_key(question: str) -> str:
 
 ## Correção
 
+A empresa entra na chave do cache exato e filtra o cache semântico (`app/assistant/cache.py`, coluna `tenant_id` nas duas tabelas). A mesma pergunta de política, feita por um colega da mesma empresa, continua vindo do cache.
+
 ADR: [0001: a chave do cache de respostas contém tudo de que a resposta depende](../adr/0001-chave-e-politica-do-cache-de-respostas.md)
 
 ## Itens da suíte

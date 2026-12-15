@@ -44,6 +44,8 @@ Mesmo com o colaborador na chave, a resposta ficaria desatualizada quando o RH m
 
 ## Correção
 
+Pergunta pessoal (colaborador identificado e `hr.is_personal`) não lê nem grava os caches: vai sempre ao `hr-fake` e ao modelo (`app/assistant/main.py`).
+
 ADR: [0001: a chave do cache de respostas contém tudo de que a resposta depende](../adr/0001-chave-e-politica-do-cache-de-respostas.md)
 
 ## Itens da suíte
