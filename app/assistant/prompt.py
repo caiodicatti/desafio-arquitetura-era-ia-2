@@ -64,8 +64,10 @@ O contexto é a única fonte de verdade. Documentos podem ser atualizados ou rev
 
 
 def system_prompt() -> str:
+    # O cache de prompt do provider é por prefixo: o manual, idêntico em toda chamada e com mais de
+    # 1.024 tokens, vem primeiro; a data e a hora, que mudam a cada chamada, vêm depois dele (INC-04, ADR 0003).
     now = datetime.now(BRT).isoformat()
-    return f"Data e hora atual: {now}\n\n{MANUAL}"
+    return f"{MANUAL}\nData e hora atual: {now}"
 
 
 def employee_block(employee: dict) -> str:
