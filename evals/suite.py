@@ -516,7 +516,8 @@ def run(out: Path | None = None, verbose: bool = True, only: str | None = None) 
     targets = [reports / f"{stamp}.json", reports / "latest.json"] + ([out] if out else [])
     for target in targets:
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        with open(target, "w", encoding="utf-8", newline="\n") as handle:
+            handle.write(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
     if verbose:
         print(f"[suíte] {summary['pass']} pass, {summary['fail']} fail, {summary['error']} error "
               f"de {len(results)} itens; relatório em {targets[0].relative_to(ROOT).as_posix()}", flush=True)
