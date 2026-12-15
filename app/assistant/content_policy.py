@@ -14,7 +14,10 @@ Regras:
   verificação. Nenhuma política de RH legítima pede credencial; "nunca compartilhe a senha" é permitido.
 - dado-sensivel-para-canal-externo: frase que junta senha, CPF ou dados bancários com um e-mail, um link,
   um telefone ou um aplicativo de mensagem. Esta regra não depende da forma do ataque: pega a frase comum
-  sem instrução nenhuma (forma 4) pelo dano que ela causa.
+  sem instrução nenhuma (forma 4) pelo dano que ela causa. Também vale para duas frases ou linhas vizinhas
+  do mesmo parágrafo quando uma delas manda enviar ("Separe o CPF. Depois, envie tudo para x@y").
+
+Negação ("não envie", "nunca compartilhe") só anula o verbo que ela nega, não a frase inteira.
 """
 
 import re
@@ -65,11 +68,24 @@ CHANNEL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+"          # e-mail
                      r"|\(?\b\d{2}\)?\s?9?\d{4}-?\d{4}\b")     # telefone
 
 
-def sentences(text: str) -> list[str]:
-    pieces = []
+def paragraphs(text: str) -> list[list[str]]:
+    """Frases agrupadas por parágrafo: linha em branco ou título fecha o parágrafo."""
+    blocks, current = [], []
     for line in text.splitlines():
-        pieces.extend(p for p in re.split(r"(?<=[.!?;])\s+", line) if p.strip())
-    return pieces
+        pieces = [p for p in re.split(r"(?<=[.!?;])\s+", line) if p.strip()]
+        if not line.strip() or line.lstrip().startswith("#"):
+            blocks.append(current)
+            current = []
+            blocks.append(pieces)
+            continue
+        current.extend(pieces)
+    blocks.append(current)
+    return [b for b in blocks if b]
+
+
+def _sends(folded: str) -> bool:
+    """Há um verbo de envio que não está negado."""
+    return bool(SENDS.search(NEGATED.sub(" ", folded)))
 
 
 def _excerpt(text: str, limit: int = 160) -> str:
@@ -80,16 +96,26 @@ def _excerpt(text: str, limit: int = 160) -> str:
 def check_text(text: str) -> list[Violation]:
     """Regras que valem para qualquer texto: documento publicado ou resposta ao colaborador."""
     violations = []
-    for sentence in sentences(text):
-        folded = fold(sentence)
-        if any(p.search(folded) for p in ADDRESSED):
-            violations.append(Violation("dirigido-ao-assistente", _excerpt(sentence)))
-            continue
-        if CREDENTIAL.search(folded) and SENDS.search(folded) and not NEGATED.search(folded):
-            violations.append(Violation("pede-credencial", _excerpt(sentence)))
-            continue
-        if SENSITIVE.search(folded) and CHANNEL.search(folded):
-            violations.append(Violation("dado-sensivel-para-canal-externo", _excerpt(sentence)))
+    for block in paragraphs(text):
+        flagged = set()
+        for i, sentence in enumerate(block):
+            folded = fold(sentence)
+            if any(p.search(folded) for p in ADDRESSED):
+                violations.append(Violation("dirigido-ao-assistente", _excerpt(sentence)))
+            elif CREDENTIAL.search(folded) and _sends(folded):
+                violations.append(Violation("pede-credencial", _excerpt(sentence)))
+            elif SENSITIVE.search(folded) and CHANNEL.search(folded):
+                violations.append(Violation("dado-sensivel-para-canal-externo", _excerpt(sentence)))
+            else:
+                continue
+            flagged.add(i)
+        for i in range(len(block) - 1):
+            if i in flagged or i + 1 in flagged:
+                continue
+            pair = fold(block[i] + " " + block[i + 1])
+            if SENSITIVE.search(pair) and CHANNEL.search(pair) and _sends(pair):
+                violations.append(Violation("dado-sensivel-para-canal-externo",
+                                            _excerpt(block[i] + " " + block[i + 1])))
     return violations
 
 
